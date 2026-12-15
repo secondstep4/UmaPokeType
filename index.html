@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>타입별 우마무스메 고르기</title>
+<meta name="claude:search" content="포켓몬 18개 타입과 커스텀 칸 3개에 우마무스메를 한 명씩 골라 넣는 팬메이드 템플릿. 칸을 눌러 검색하거나 명단에서 끌어다 놓고, 커스텀 칸은 타입을 2개까지 조합하며, 완성한 표를 이미지로 저장한다. 타입 색 카드가 늘어선 최애표, 취향표, type chart picker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#16201b,#eef2ef);--soft:light-dark(#5a665f,#a5b0a9);--line:light-dark(#d9dfdb,#343a37);--pad:light-dark(#f1f4f2,#1f2325);--turf:light-dark(#1f7a43,#14532f);--turf2:light-dark(#23864a,#175d35);--hit:light-dark(#d81e5b,#ff5c8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,.nm,.tn,#title{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+button,input{font:inherit;color:inherit}button,[role=button]{cursor:pointer}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--pad);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.face{width:44px;height:44px;flex:none;border-radius:12px;background:#e4f3e7;display:grid;place-items:center;overflow:hidden;color:#286347;font-size:17px}.face img{width:44px;height:44px;object-fit:contain}.it .use{margin-left:auto}.card>img.auto{object-fit:contain;padding:20px 0 22px;box-sizing:border-box}.face img.stand,.card>img.stand{object-fit:cover;object-position:50% 0}
+</style></head><body>
+<style>
+header{background:repeating-linear-gradient(100deg,var(--turf) 0 70px,var(--turf2) 70px 140px);color:#fff;padding:22px max(16px,calc(50vw - 620px)) 30px;position:relative}
+header::after{content:"";position:absolute;inset:auto 0 0;height:12px;background:linear-gradient(#fff 0 5px,transparent 5px),repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 64px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#title{flex:1 1 300px;width:100%;font-size:clamp(28px,5vw,42px);line-height:1.1;background:none;border:0;border-bottom:2px dashed #ffffff80;padding:4px 0;color:#fff;border-radius:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{background:#fff;color:#14532f}
+h1{font-size:17px;margin:0}
+</style>
+<header>
+<h1>타입별 우마무스메 고르기</h1>
+<div class="top"><input id="title" maxlength="30" aria-label="표 제목 (눌러서 수정)" value="내 타입별 우마무스메">
+<div class="acts"><button id="repair" class="btn">이전 사진 불러오기</button><input hidden id="oldpage" type="file" accept=".html"><button class="btn" id="undo" disabled>되돌리기</button><button class="btn" id="reset">전체 비우기</button><button class="btn" id="save" hidden>이미지 저장</button></div></div>
+</header>
+<style>
+main{display:grid;gap:24px;padding:20px max(16px,calc(50vw - 620px)) 40px}
+#hint{margin:0 0 14px;color:var(--soft);font-size:15px;min-height:1.5em}#hint b{color:var(--hit)}
+h2{font-size:22px;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{position:relative;aspect-ratio:1/1.12;border-radius:14px;overflow:hidden;background:var(--c);color:var(--i);transition:transform .12s}
+.card>svg{position:absolute;right:-16%;bottom:-12%;width:82%;opacity:.2;pointer-events:none}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.main{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;padding:9px}
+.main:focus-visible{outline-offset:-4px;outline-color:var(--i)}
+.tn{display:flex;align-items:center;gap:5px;font-size:16px;line-height:1.2;padding-right:26px}
+.tn svg{width:22px;flex:none}.two .tn{flex-wrap:wrap}.two.lt .main{text-shadow:0 0 3px #000,0 1px 5px #000}.two.lt .tn svg{filter:drop-shadow(0 0 2px #000)}
+.nm{font-size:clamp(17px,2.1vw,22px);line-height:1.15;overflow-wrap:anywhere}
+.nm.no{font:600 14px "IBM Plex Sans KR",sans-serif;opacity:.8}
+.pic .tn,.pic .nm{align-self:flex-start;background:var(--c);border-radius:8px;padding:3px 7px}
+.pic .main{padding:6px}.pic .tn{gap:3px;font-size:15px;padding:3px 5px}.pic .tn svg{width:17px}
+.card.over,.armed .card:hover{transform:scale(1.04);box-shadow:0 0 0 4px var(--hit);z-index:2}
+.x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center}
+.x span{width:24px;height:24px;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center;font-size:17px;line-height:1}
+.blank{--c:var(--pad);--i:var(--ink);border:2px dashed var(--soft)}
+.ty{display:block;width:100%;margin-top:6px}
+aside{display:none}
+@media(min-width:700px){main{grid-template-columns:minmax(0,1fr) clamp(200px,26vw,290px)}
+aside{display:flex;flex-direction:column;gap:8px;position:sticky;top:12px;height:min(820px,calc(100vh - 24px));align-self:start;background:var(--pad);border-radius:16px;padding:12px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}#cus .cell{grid-column:span 2}#cus .card{aspect-ratio:1.75}}
+.q{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.list{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:8px;user-select:none}
+.it:hover{background:light-dark(#dfe7e2,#30373a)}.it:focus-visible{outline-offset:-3px}
+.it.on{background:var(--hit);color:light-dark(#fff,#22000c)}
+.use{display:flex;gap:3px;flex:none}.use i{width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--i);display:grid;place-items:center}.use svg{width:13px}
+.none{padding:10px;color:var(--soft);margin:0;font-size:15px}
+footer{padding:0 max(16px,calc(50vw - 620px)) 32px;color:var(--soft);font-size:14px}
+</style>
+<main><div id="board">
+<p id="hint" aria-live="polite"></p>
+<div class="grid" id="std"></div>
+<h2>커스텀 칸</h2><div class="grid" id="cus"></div>
+</div>
+<aside aria-label="우마무스메 명단"><input class="q" id="q1" type="search" placeholder="이름·초성 검색" aria-label="명단 검색"><div class="list" id="l1"></div></aside>
+</main>
+<footer>기본 이미지 © Cygames, Inc. · GameTora · 사진이 없으면 기본 프로필로 표시됩니다.<br>사진 변경은 배치한 칸을 누른 뒤 ‘사진 넣기’를 선택하세요.<br>비공식 팬메이드 템플릿입니다. 고른 내용과 넣은 사진은 이 브라우저에만 저장됩니다.</footer>
+<style>
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:16px;width:min(460px,calc(100vw - 24px));max-height:min(680px,88vh);box-shadow:0 20px 60px #0007}
+dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{background:#0009}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}.dh h2{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#l2{min-height:200px}
+#tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow-y:auto;padding:4px}
+#tg button{min-height:48px;border:0;border-radius:10px;background:var(--c);color:var(--i);display:flex;align-items:center;justify-content:center;gap:6px;font-family:Jua,sans-serif}
+#tg svg{width:20px;flex:none}#tg button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}#tg button:disabled{opacity:.3}
+</style>
+<dialog id="pick" aria-labelledby="ph"><div class="dh"><h2 id="ph"></h2><button class="btn" data-close>닫기</button></div>
+<div class="row" id="cur"><button class="btn" id="addpic">사진 넣기</button><button class="btn" id="delpic">기본으로 복원</button><button class="btn" id="clr">칸 비우기</button></div>
+<input id="file" type="file" accept="image/*" hidden>
+<input class="q" id="q2" type="search" placeholder="이름·초성 검색 (예: ㄱㄷㅅ)" aria-label="우마무스메 검색"><div class="list" id="l2"></div></dialog>
+<dialog id="typ" aria-labelledby="th"><div class="dh"><h2 id="th">타입 고르기</h2><button class="btn" data-close>완료</button></div><p class="none" id="tc" style="padding:0"></p><div id="tg"></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bar=a=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return'M'+[[-1.2,-10.5],[1.2,-10.5],[1.2,10.5],[-1.2,10.5]].map(([x,y])=>(12+x*c-y*s).toFixed(2)+' '+(12+x*s+y*c).toFixed(2)).join('L')+'z'};
+const hole='M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
+// [이름, 색, 아이콘, nonzero 여부]
+const T={
+normal:['노말','#8f9499','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'+hole],
+fire:['불꽃','#f0692c','M12 1c1 5 7 7 7 13.500a7 7 0 0 1-14 0c0-3 2-4.500 2.500-8 2 1 3 2.500 3 4.500C12 8 13 5 12 1z'],
+water:['물','#2f86e0','M12 2c4 5 7 8.500 7 12.500a7 7 0 0 1-14 0C5 10.500 8 7 12 2z'],
+electric:['전기','#f5c518','M14 1L4 14h6l-2 9 11-14h-7z'],
+grass:['풀','#3f9f45','M21 3C9 3 4 8 4 14c0 2 .6 3.500 1.500 5L3 21.500 4.500 23 7 20.500C15 23 21 16 21 3z'],
+ice:['얼음','#62cbd0',bar(0)+bar(60)+bar(120),1],
+fighting:['격투','#c9304a','M7 3h8a5 5 0 0 1 5 5v4a5 5 0 0 1-3 4.600H7V14a4 4 0 0 1-3-4V6a3 3 0 0 1 3-3zM7 18.500h10V22H7z'],
+poison:['독','#9a45b8','M8 2h8v2.500h-1.500V9l5 9a2.700 2.700 0 0 1-2.300 4H6.800a2.700 2.700 0 0 1-2.300-4l5-9V4.500H8z'],
+ground:['땅','#c47a3a','M1 20L8.500 6l4.500 8 3-4 7 10z'],
+flying:['비행','#8aa6ec','M2 4c8-1 15 0 20 3-1 3-3 4-6 4.500 0 2-2 3.500-5 3.500 0 2-1 4-3 5C6 15 3 11 2 4z'],
+psychic:['에스퍼','#f2608a','M12 5C6 5 1.500 12 1.500 12S6 19 12 19s10.500-7 10.500-7S18 5 12 5z'+hole],
+bug:['벌레','#94b81f','M8 7a4 4 0 0 1 8 0zM11 8.500v13.500c-4-.5-6-3.500-6-7.500 0-3 1-5 2-6zM13 8.500h4c1 1 2 3 2 6 0 4-2 7-6 7.500zM7.500 1.800L9 .8l2 2.700-1.500 1zM16.500 1.800L15 .8l-2 2.700 1.500 1z'],
+rock:['바위','#a8965a','M7 3l4 7-9.500 2zM9 3h8l-4 7zM18.500 4l4 8-8-1.500zM2 14l9-2 -4 9zM13 12l9 2-4.500 7H9z'],
+ghost:['고스트','#62569f','M12 2a8 8 0 0 0-8 8v12l3-2.500L9.500 22l2.500-2.500 2.500 2.500 2.500-2.500 3 2.500V10a8 8 0 0 0-8-8zM9 8a1.700 1.700 0 1 1 0 3.400A1.700 1.700 0 0 1 9 8zM15 8a1.700 1.700 0 1 1 0 3.400A1.700 1.700 0 0 1 15 8z'],
+dragon:['드래곤','#2757b8','M3 2c6 5 6 13 1 20 1-8 1-13-1-20zM10 2c6 5 6 13 1 20 1-8 1-13-1-20zM17 2c6 5 6 13 1 20 1-8 1-13-1-20z'],
+dark:['악','#4a4450','M15 2A10.200 10.200 0 1 0 15 22 11 11 0 0 1 15 2z'],
+steel:['강철','#4f8ca3','M7 3h10l5 9-5 9H7l-5-9z'+hole],
+fairy:['페어리','#ee93dc','M10.500 4c1 6 2 7 8 9-6 2-7 3-8 9-1-6-2-7-8-9 6-2 7-3 8-9zM19 1c.5 2.500 1 3 3.500 3.500C20 5 19.500 5.500 19 8c-.5-2.500-1-3-3.500-3.500C18 4 18.500 3.500 19 1z']};
+const ids=Object.keys(T),C=['c1','c2','c3'];
+const lum=h=>[1,3,5].map(i=>{let v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const inkOf=ts=>Math.min(...ts.map(t=>lum(T[t][1])))>.2?'#111418':'#ffffff';
+const ico=t=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="${T[t][3]?'nonzero':'evenodd'}" d="${T[t][2]}"/></svg>`;
+const U=`스페셜 위크,사일런스 스즈카,토카이 테이오,마루젠스키,후지 키세키,오구리 캡,골드 쉽,보드카,다이와 스칼렛,타이키 셔틀,그래스 원더,히시 아마존,메지로 맥퀸,엘 콘도르 파사,티엠 오페라 오,나리타 브라이언,심볼리 루돌프,에어 그루브,아그네스 디지털,세이운 스카이,타마모 크로스,파인 모션,비와 하야히데,마야노 탑건,맨하탄 카페,미호노 부르봉,메지로 라이언,히시 아케보노,유키노 비진,라이스 샤워,아이네스 후진,아그네스 타키온,어드마이어 베가,이나리 원,위닝 티켓,에어 샤커,에이신 플래시,카렌짱,카와카미 프린세스,골드 시티,사쿠라 바쿠신 오,시킹 더 펄,신코 윈디,스윕 토쇼,슈퍼 크릭,스마트 팔콘,젠노 롭 로이,토센 조던,나카야마 페스타,나리타 타이신,니시노 플라워,하루 우라라,뱀부 메모리,비코 페가수스,마블러스 선데이,마치카네 후쿠키타루,미스터 시비,메이쇼 도토,메지로 도베르,나이스 네이처,킹 헤일로,마치카네 탄호이저,이쿠노 딕터스,메지로 파머,다이타쿠 헬리오스,트윈 터보,사토노 다이아몬드,키타산 블랙,사쿠라 치요노 오,시리우스 심볼리,메지로 아르당,야에노 무테키,츠루마루 츠요시,메지로 브라이트,데어링 택트,사쿠라 로렐,나리타 탑 로드,야마닌 제퍼,푸리오소,트랜센드,에스푸아르 시티,노스 플라이트,심볼리 크리스 에스,타니노 김렛,다이이치 루비,메지로 라모누,애스턴 마짱,사토노 크라운,슈발 그랑,베르시나,비블로스,단츠 플레임,케이에스 미라클,정글 포켓,빌리브,노 리즌,스틸 인 러브,코파노 리키,홋코 타루마에,원더 어큐트,삼손 빅,사운즈 오브 어스,로이스 앤 로이스,카츠라기 에이스,네오 유니버스,히시 미라클,탭 댄스 시티,두라멘테,라인 크라프트,세자리오,에어 메사이어,데어링 하트,후사이치 판도라,부에나 비스타,오르페브르,젠틸돈나,윈 바리아시옹,어드마이어 그루브,드림 저니,칼스톤 라이트 오,뒤랑달,제뉴인,버블검 펠로,사쿠라 치토세 오,페노메노,블래스트 원피스,아몬드 아이,럭키 라일락,그란 알레그리아,러브즈 온리 유,크로노 제네시스,카렌 부케도르,스테이 골드,레드 디자이어,키세키,포에버 영,마르슈 로렌,에피파네이아,로고타입,빅투아르 피사,로즈 킹덤,룰러쉽,에프포리아,타이틀홀더,팔레놉시스,스피드 심볼리,하이세이코,세인트 라이트,아즈마,몽쥬,카지노 드라이브,윈 마릴린,해피 미크,달리 아라비안,고돌핀 바브,바이얼리 터크`.split(',');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let S={title:'내 타입별 우마무스메',slots:{},types:{},extra:[],...get('uma-type',{})},P=get('uma-type-pic',{}),hist=[],arm=null,at=null,msg='';
+const change=f=>{hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();f();draw()};
+const names=()=>[...U,...S.extra].sort((a,b)=>a.localeCompare(b,'ko'));
+const tOf=id=>T[id]?[id]:(S.types[id]||[]);
+const label=id=>tOf(id).map(t=>T[t][0]).join(' · ')||'커스텀 '+id[1];
+const colors=ts=>{if(!ts.length)return'';const a=T[ts[0]][1],b=T[ts[1]||ts[0]][1];return`--c:${ts[1]?`linear-gradient(120deg,${a} 50%,${b} 50%)`:a};--i:${inkOf(ts)}`};
+const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CH[Math.floor(n/588)]:c}).join('');
+const flat=s=>s.replace(/\s/g,'').toLowerCase();
+
+const roster=new Map([["스페셜 위크",1001],["사일런스 스즈카",1002],["토카이 테이오",1003],["마루젠스키",1004],["후지 키세키",1005],["오구리 캡",1006],["골드 쉽",1007],["보드카",1008],["다이와 스칼렛",1009],["타이키 셔틀",1010],["그래스 원더",1011],["히시 아마존",1012],["메지로 맥퀸",1013],["엘 콘도르 파사",1014],["티엠 오페라 오",1015],["나리타 브라이언",1016],["심볼리 루돌프",1017],["에어 그루브",1018],["아그네스 디지털",1019],["세이운 스카이",1020],["타마모 크로스",1021],["파인 모션",1022],["비와 하야히데",1023],["마야노 탑건",1024],["맨하탄 카페",1025],["미호노 부르봉",1026],["메지로 라이언",1027],["히시 아케보노",1028],["유키노 비진",1029],["라이스 샤워",1030],["아이네스 후진",1031],["아그네스 타키온",1032],["어드마이어 베가",1033],["이나리 원",1034],["위닝 티켓",1035],["에어 샤커",1036],["에이신 플래시",1037],["카렌짱",1038],["카와카미 프린세스",1039],["골드 시티",1040],["사쿠라 바쿠신 오",1041],["시킹 더 펄",1042],["신코 윈디",1043],["스윕 토쇼",1044],["슈퍼 크릭",1045],["스마트 팔콘",1046],["젠노 롭 로이",1047],["토센 조던",1048],["나카야마 페스타",1049],["나리타 타이신",1050],["니시노 플라워",1051],["하루 우라라",1052],["뱀부 메모리",1053],["비코 페가수스",1054],["마블러스 선데이",1055],["마치카네 후쿠키타루",1056],["미스터 시비",1057],["메이쇼 도토",1058],["메지로 도베르",1059],["나이스 네이처",1060],["킹 헤일로",1061],["마치카네 탄호이저",1062],["이쿠노 딕터스",1063],["메지로 파머",1064],["다이타쿠 헬리오스",1065],["트윈 터보",1066],["사토노 다이아몬드",1067],["키타산 블랙",1068],["사쿠라 치요노 오",1069],["시리우스 심볼리",1070],["메지로 아르당",1071],["야에노 무테키",1072],["츠루마루 츠요시",1073],["메지로 브라이트",1074],["데어링 택트",1075],["사쿠라 로렐",1076],["나리타 탑 로드",1077],["야마닌 제퍼",1078],["푸리오소",1079],["트랜센드",1080],["에스푸아르 시티",1081],["노스 플라이트",1082],["심볼리 크리스 에스",1083],["타니노 김렛",1084],["다이이치 루비",1085],["메지로 라모누",1086],["애스턴 마짱",1087],["사토노 크라운",1088],["슈발 그랑",1089],["베르시나",1090],["비블로스",1091],["단츠 플레임",1092],["케이에스 미라클",1093],["정글 포켓",1094],["빌리브",1095],["노 리즌",1096],["스틸 인 러브",1097],["코파노 리키",1098],["홋코 타루마에",1099],["원더 어큐트",1100],["삼손 빅",1101],["사운즈 오브 어스",1102],["로이스 앤 로이스",1103],["카츠라기 에이스",1104],["네오 유니버스",1105],["히시 미라클",1106],["탭 댄스 시티",1107],["두라멘테",1108],["라인 크라프트",1109],["세자리오",1110],["에어 메사이어",1111],["데어링 하트",1112],["후사이치 판도라",1113],["부에나 비스타",1114],["오르페브르",1115],["젠틸돈나",1116],["윈 바리아시옹",1117],["어드마이어 그루브",1118],["드림 저니",1119],["칼스톤 라이트 오",1120],["뒤랑달",1121],["버블검 펠로",1124],["사쿠라 치토세 오",1126],["페노메노",1127],["블래스트 원피스",1128],["아몬드 아이",1129],["럭키 라일락",1130],["그란 알레그리아",1131],["러브즈 온리 유",1132],["크로노 제네시스",1133],["카렌 부케도르",1134],["스테이 골드",1135],["레드 디자이어",1136],["키세키",1137],["포에버 영",1138],["카지노 드라이브",1139],["마르슈 로렌",1140],["에피파네이아",1141],["로고타입",1142],["빅투아르 피사",1143],["로즈 킹덤",1144],["룰러쉽",1145],["에프포리아",1146],["타이틀홀더",1148],["팔레놉시스",1149],["윈 마릴린",1153],["해피 미크",2001],["몽쥬",2004],["달리 아라비안",9040],["고돌핀 바브",9041],["바이얼리 터크",9042],["세인트 라이트",9046],["스피드 심볼리",9047],["하이세이코",9048]]);
+$('#repair').onclick=()=>$('#oldpage').click();
+$('#oldpage').onchange=async e=>{
+const f=e.target.files[0];e.target.value='';if(!f)return;
+try{
+const line=(await f.text()).split('\n').find(l=>l.startsWith('const offline={'));
+const pics=JSON.parse(line.slice(14,line.lastIndexOf(';')));
+const safe=Object.fromEntries([...roster.values()].filter(id=>typeof pics[id]==='string'&&/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/=]*$/.test(pics[id])).map(id=>[id,pics[id]]));
+const count=Object.keys(safe).length;if(!count)throw Error();
+const doc=document.documentElement.cloneNode(true);
+for(const id of ['std','cus','l1','l2','tg','hint'])doc.querySelector('#'+id).replaceChildren();
+doc.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));
+doc.querySelectorAll('link[href*="fonts.googleapis"]').forEach(d=>d.remove());
+const script=doc.querySelector('script');
+script.textContent=script.textContent.replace(/^const offline=.*;$/m,'const offline='+JSON.stringify(safe)+';');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='UmaTypes-Fixed-Offline.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000);
+alert(count+'장의 사진을 ID로 다시 연결했습니다. 새로 저장한 UmaTypes-Fixed-Offline.html을 열어 주세요.');
+}catch{alert('사진이 내장된 기존 UmaTypes-Offline.html을 선택해 주세요.')}
+};
+const urls=n=>{const id=roster.get(n);return id?['https://gametora.com/images/umamusume/characters/icons/chr_icon_'+id+'.png','https://gametora.com/images/umamusume/characters/chara_stand_'+id+'_'+id+'01.png']:[]};
+const offline=null;
+const avatar=n=>{
+const hue=Array.from(n).reduce((v,k)=>(v*31+k.codePointAt(0))%360,0);
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224"><circle cx="112" cy="112" r="110" fill="hsl(${hue},52%,92%)"/><g fill="hsl(${hue},32%,46%)"><path d="M42 158Q19 66 70 54Q50 32 61 6Q89 14 94 49L133 49Q139 15 164 6Q176 34 155 55Q208 73 182 158L154 147H69Z"/><path d="M36 191Q112 124 188 191Q113 250 36 191"/></g><path fill="white" d="M58 104Q91 102 117 72Q127 98 166 103V121A54 45 0 0 1 58 121Z"/><g fill="#364253"><ellipse cx="88" cy="123" rx="5" ry="8"/><ellipse cx="136" cy="123" rx="5" ry="8"/></g><path d="M105 140Q112 147 119 140" fill="none" stroke="#364253" stroke-width="4" stroke-linecap="round"/><path fill="white" d="M112 185L91 174V198L112 190L133 198V174Z"/></svg>`)};
+const sources=n=>Object.hasOwn(P,n)?[P[n]]:offline?[offline[roster.get(n)]].filter(Boolean):urls(n);
+const photo=n=>sources(n)[0]||avatar(n);
+const portrait=(n,small)=>photo(n)?`<img alt="" draggable="false" referrerpolicy="no-referrer" ${small?'loading="lazy"':''} class="${Object.hasOwn(P,n)?'':'auto'}" data-person="${esc(n)}" src="${esc(photo(n))}">`:'';
+document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('img[data-person]'))return;const n=i.dataset.person,a=sources(n);if(i.src===a[0]&&a[1]){i.classList.add('stand');i.src=a[1]}else if(i.src!==avatar(n)){i.classList.remove('stand');i.src=avatar(n)}},true);
+const card=id=>{const ts=tOf(id),n=S.slots[id],cu=!T[id],pic=n&&photo(n);
+return`<div class="cell"><div class="card ${ts.length?'':'blank'} ${ts[1]?'two':''} ${ts.length&&inkOf(ts)==='#ffffff'?'lt':''} ${pic?'pic':''}" data-id="${id}" ${n?'draggable="true"':''} style="${colors(ts)}">${pic?portrait(n,false):ts.length?ico(ts[ts.length-1]):''}<div class="main" id="m-${id}" role="button" tabindex="0" aria-label="${esc(label(id))} 칸, ${n?esc(n):'비어 있음'}"><span class="tn">${ts.map(ico).join('')}<span>${label(id)}</span></span><span class="nm ${n?'':'no'}">${n?esc(n):ts.length?'눌러서 고르기':'타입 고르기'}</span></div>${n?`<button class="x" aria-label="${esc(label(id))} 칸 비우기"><span>×</span></button>`:''}</div>${cu?`<button class="btn ty" id="t-${id}" data-ty="${id}">타입 ${ts.length?'변경':'고르기'}</button>`:''}</div>`};
+
+const fill=(box,q)=>{const k=flat(q),used={};for(const id of [...ids,...C])if(S.slots[id])(used[S.slots[id]]??=[]).push(...tOf(id));
+const jamo=/^[ㄱ-ㅎ]+$/.test(k),r=names().filter(n=>!k||flat(n).includes(k)||jamo&&cho(flat(n)).includes(k));
+box.innerHTML=r.map(n=>`<div class="it ${box.id=='l1'&&arm===n?'on':''}" role="button" tabindex="0" data-n="${esc(n)}" ${box.id=='l1'?'draggable="true"':''}><span class="face">${portrait(n,true)||esc(n[0])}</span><span>${esc(n)}</span><span class="use">${Object.hasOwn(used,n)?[...new Set(used[n])].map(t=>`<i style="${colors([t])}" title="${T[t][0]}">${ico(t)}</i>`).join(''):''}</span></div>`).join('')+(r.length?'':'<p class="none">명단에 없는 이름이에요.</p>')+(k&&!jamo&&!names().some(n=>flat(n)===k)?`<button class="btn" style="width:100%;margin-top:6px" data-add="${esc(q.trim())}">“${esc(q.trim())}” 직접 추가</button>`:'')};
+
+const draw=()=>{const f=document.activeElement?.id;$('#std').innerHTML=ids.map(card).join('');$('#cus').innerHTML=C.map(card).join('');
+const st=$('#l1').scrollTop;fill($('#l1'),$('#q1').value);$('#l1').scrollTop=st;
+const n=ids.filter(i=>S.slots[i]).length+C.filter(i=>S.slots[i]).length;
+$('#hint').innerHTML=msg?esc(msg):arm?`<b>${esc(arm)}</b> 선택됨. 넣을 칸을 누르세요.`:`21칸 중 ${n}칸 완성. 칸을 눌러 고르거나, 넓은 화면에서는 명단에서 끌어다 놓으세요.`;msg='';
+$('#board').classList.toggle('armed',!!arm);$('#undo').disabled=!hist.length;if(document.activeElement!==$('#title'))$('#title').value=S.title;put('uma-type',S);
+if(f&&/^[mt]-/.test(f))document.getElementById(f)?.focus()};
+
+const openPick=id=>{at=id;const n=S.slots[id];$('#ph').textContent=label(id)+(n?': '+n:' 고르기');$('#cur').hidden=!n;$('#delpic').hidden=!(n&&Object.hasOwn(P,n));$('#q2').value='';fill($('#l2'),'');if(!$('#pick').open)$('#pick').showModal();$('#l2').scrollTop=0;$('#q2').focus()};
+const drawT=()=>{const s=S.types[at]||[];$('#tc').textContent=`1개 또는 2개를 고르세요. 현재 ${s.length}/2`;$('#tg').innerHTML=ids.map(t=>`<button data-t="${t}" aria-pressed="${s.includes(t)}" ${s.length>1&&!s.includes(t)?'disabled':''} style="${colors([t])}">${ico(t)}${T[t][0]}</button>`).join('')};
+const openT=id=>{at=id;drawT();$('#typ').showModal()};
+const tap=id=>{if(arm){const n=arm;arm=null;change(()=>S.slots[id]=n)}else if(!tOf(id).length)openT(id);else openPick(id)};
+const clear=id=>change(()=>delete S.slots[id]);
+
+$('#board').addEventListener('click',e=>{const ty=e.target.closest('[data-ty]'),c=e.target.closest('.card');if(ty)return openT(ty.dataset.ty);if(!c)return;e.target.closest('.x')?clear(c.dataset.id):tap(c.dataset.id)});
+const press=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}};
+document.addEventListener('keydown',e=>{press(e);if(e.key==='Escape'&&arm){arm=null;draw()}});
+const addName=n=>{if(!S.extra.includes(n)&&!U.includes(n))S.extra.push(n)};
+$('#l1').addEventListener('click',e=>{const a=e.target.closest('[data-add]'),i=e.target.closest('.it');if(a){change(()=>{addName(a.dataset.add);arm=a.dataset.add})}else if(i){arm=arm===i.dataset.n?null:i.dataset.n;draw()}});
+$('#l2').addEventListener('click',e=>{const a=e.target.closest('[data-add]'),i=e.target.closest('.it');if(!a&&!i)return;change(()=>{const n=a?a.dataset.add:i.dataset.n;if(a)addName(n);S.slots[at]=n});$('#pick').close()});
+$('#q1').addEventListener('input',e=>{fill($('#l1'),e.target.value);$('#l1').scrollTop=0});
+$('#q2').addEventListener('input',e=>{fill($('#l2'),e.target.value);$('#l2').scrollTop=0});
+$('#q2').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.value.trim()){const r=$('#l2').querySelectorAll('.it');if(r.length===1)r[0].click()}});
+$('#tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;change(()=>{const s=S.types[at]||[];S.types[at]=s.includes(t)?s.filter(x=>x!==t):[...s,t].slice(0,2)});drawT();$(`#tg [data-t=${t}]`).focus()});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+$('#clr').onclick=()=>{clear(at);$('#pick').close()};
+$('#undo').onclick=()=>{const t=hist.pop();if(t){S=JSON.parse(t);draw()}};
+$('#reset').onclick=()=>{msg='전체를 비웠어요. 되돌리기로 복구할 수 있어요.';change(()=>{S.slots={};S.types={}})};
+$('#title').addEventListener('input',e=>{S.title=e.target.value;put('uma-type',S)});
+
+// 드래그: 명단 → 칸, 칸 ↔ 칸
+let drag=null;
+document.addEventListener('dragstart',e=>{const i=e.target.closest?.('.it'),c=e.target.closest?.('.card');if(!i&&!c)return;drag=i?{n:i.dataset.n}:{from:c.dataset.id};arm=null;e.dataTransfer.setData('text/plain',i?i.dataset.n:S.slots[c.dataset.id]);e.dataTransfer.effectAllowed='copyMove'});
+const unover=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+$('#board').addEventListener('dragover',e=>{const c=e.target.closest('.card');unover();if(c&&drag){e.preventDefault();c.classList.add('over')}});
+$('#board').addEventListener('dragleave',e=>{if(!$('#board').contains(e.relatedTarget))unover()});
+$('#board').addEventListener('drop',e=>{const c=e.target.closest('.card');if(!c||!drag)return;e.preventDefault();const to=c.dataset.id,d=drag;drag=null;if(d.from===to)return unover();change(()=>{if(d.n)S.slots[to]=d.n;else{const a=S.slots[d.from],b=S.slots[to];S.slots[to]=a;if(b)S.slots[d.from]=b;else delete S.slots[d.from]}})});
+document.addEventListener('dragend',()=>{drag=null;unover()});
+
+// 사진: 320px로 줄여 이 브라우저에만 보관
+const load=src=>new Promise((y,n)=>{const i=new Image;if(src.startsWith('https:'))i.crossOrigin='anonymous';i.onload=()=>y(i);i.onerror=n;i.src=src});
+const cover=(g,i,x,y,w,h)=>{const s=Math.max(w/i.width,h/i.height),a=w/s,b=h/s;g.drawImage(i,(i.width-a)/2,(i.height-b)/2,a,b,x,y,w,h)};
+$('#addpic').onclick=()=>$('#file').click();
+$('#delpic').onclick=()=>{delete P[S.slots[at]];put('uma-type-pic',P);draw();$('#pick').close()};
+$('#file').onchange=async e=>{const f=e.target.files[0],n=S.slots[at];e.target.value='';if(!f||!n)return;const u=URL.createObjectURL(f);try{const i=await load(u),c=document.createElement('canvas'),s=Math.min(1,400/Math.min(i.width,i.height));c.width=i.width*s;c.height=i.height*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);P[n]=c.toDataURL('image/jpeg',.82);if(!put('uma-type-pic',P))msg='저장 공간이 부족해, 이 사진은 새로고침하면 사라져요.'}catch{msg='이 사진은 열 수 없었어요. JPG나 PNG로 시도해 주세요.'}URL.revokeObjectURL(u);$('#pick').close();draw()};
+
+// 이미지 저장
+let missing=[];const render=async()=>{missing=[];const W=1560,M=40,G=14,cw=(W-M*2-G*5)/6,ch=250,top=130,c=document.createElement('canvas');c.width=W;c.height=top+(ch+G)*4+46;const g=c.getContext('2d');
+try{await document.fonts.load('40px Jua',S.title+Object.values(S.slots).join('')+ids.map(t=>T[t][0]).join('')+'커스텀123·')}catch{}
+g.fillStyle='#1f7a43';g.fillRect(0,0,W,c.height);g.fillStyle='#fff';g.font='56px Jua,sans-serif';g.textBaseline='alphabetic';g.fillText(S.title,M,86,W-M*2);
+const glyph=(t,x,y,s,col,al=1)=>{g.save();g.globalAlpha=al;g.translate(x,y);g.scale(s/24,s/24);g.fillStyle=col;g.fill(new Path2D(T[t][2]),T[t][3]?'nonzero':'evenodd');g.restore()};
+const one=async(id,x,y,w,h)=>{const ts=tOf(id),ink=ts.length?inkOf(ts):'#16201b',n=S.slots[id],a=ts.length?T[ts[0]][1]:'#f1f4f2',b=ts[1]?T[ts[1]][1]:a;g.save();g.beginPath();g.roundRect(x,y,w,h,20);g.clip();
+const two=(x,y,w,h)=>{const r=g.createLinearGradient(x,y,x+w,y+h);r.addColorStop(0,a);r.addColorStop(.5,a);r.addColorStop(.5,b);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(x,y,w,h)};
+two(x,y,w,h);let pic=null;let auto=false;if(n){auto=!Object.hasOwn(P,n);for(const u of sources(n))try{pic=await load(u);break}catch{}if(!pic){if(sources(n).length)missing.push(n);auto=true;pic=await load(avatar(n))}}
+if(pic&&auto){const size=Math.min(w,h-56),crop=Math.min(pic.width,pic.height);g.drawImage(pic,0,0,crop,crop,x+(w-size)/2,y+29,size,size)}else if(pic)cover(g,pic,x,y,w,h);else if(ts.length)glyph(ts[ts.length-1],x+w-165,y+h-165,200,ink,.2);
+if(ts[1]&&ink==='#ffffff'){g.shadowColor='#000';g.shadowBlur=7}g.font='27px Jua,sans-serif';const L=label(id),tw=g.measureText(L).width+ts.length*36+20;if(pic){g.save();g.beginPath();g.roundRect(x+8,y+8,tw,44,10);g.clip();two(x+8,y+8,tw,44);g.restore()}
+ts.forEach((t,i)=>glyph(t,x+16+i*36,y+15,30,ink));g.fillStyle=ink;g.fillText(L,x+18+ts.length*36,y+40);
+if(n){g.font='33px Jua,sans-serif';const lines=[];for(const p of n.split(' ')){const l=lines.length-1,j=l>=0?lines[l]+' '+p:p;if(l>=0&&g.measureText(j).width<=w-36)lines[l]=j;else lines.push(p)}
+const bh=lines.length*37;if(pic){const bw=Math.min(w-16,Math.max(...lines.map(l=>g.measureText(l).width))+22);g.save();g.beginPath();g.roundRect(x+8,y+h-bh-18,bw,bh+10,10);g.clip();two(x+8,y+h-bh-18,bw,bh+10);g.restore();g.fillStyle=ink}
+lines.forEach((l,i)=>g.fillText(l,x+18,y+h-18-(lines.length-1-i)*37,w-32))}g.restore()};
+for(let i=0;i<18;i++)await one(ids[i],M+(i%6)*(cw+G),top+Math.floor(i/6)*(ch+G),cw,ch);
+for(let i=0;i<3;i++)await one(C[i],M+i*(cw*2+G*2),top+3*(ch+G)+14,cw*2+G,ch);
+return new Promise(y=>c.toBlob(y,'image/png'))};
+window.umaRender=render;
+draw();
+(async()=>{const d=window.claude?await window.claude.use?.('downloads'):{save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}};if(!d)return;const b=$('#save');b.hidden=false;b.onclick=async()=>{b.disabled=true;try{await d.save({filename:'타입별_우마무스메.png',data:await render()});msg=missing.length?'기본 그림으로 저장된 캐릭터 '+missing.join(', ')+' · 직접 사진을 넣으면 함께 저장됩니다.':'이미지를 저장했어요.'}catch{msg='이미지가 저장되지 않았어요. 다시 눌러 주세요.'}b.disabled=false;draw()}})().catch(()=>{});
+}
+</script></body></html>
